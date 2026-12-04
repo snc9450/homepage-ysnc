@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yoon-snc.pages.dev/sitemap.xml
