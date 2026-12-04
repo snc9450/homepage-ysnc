@@ -9,6 +9,7 @@
 <meta property="og:title" content="주식회사 윤에스엔씨">
 <meta property="og:description" content="현장의 기술을 유통과 소프트웨어로.">
 <meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://yoon-snc.pages.dev/">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +91,7 @@ textarea{min-height:8rem;resize:vertical}
 footer{background:#07090d;color:#7d8696;font-size:.88rem}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;padding:3.5rem 0}
 footer b{color:#fff;font-weight:600}
+footer .fnav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:.9rem}footer .fnav a{color:#c3c9d4}footer .fnav a:hover{color:#fff}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 @media (max-width:980px){.gnav{display:none}.sh,.ct{grid-template-columns:1fr;gap:1.25rem}.ov dl{grid-template-columns:1fr 1fr}.cards,.prl{grid-template-columns:1fr}.card{min-height:auto}section{padding:5rem 0}}
@@ -99,7 +101,7 @@ footer b{color:#fff;font-weight:600}
 <body>
 <header class="gh" id="gh"><div class="w">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#2b59ff"/><path d="M8 9l8 8 8-8M16 17v7" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span>주식회사 윤에스엔씨<small>YOON S&amp;C</small></span></a>
-  <nav class="gnav" aria-label="주요 메뉴"><a href="#company">회사</a><a href="#business">사업</a><a href="#principles">원칙</a></nav>
+  <nav class="gnav" aria-label="주요 메뉴"><a href="/about/">회사 소개</a><a href="/onloop/">ONLOOP</a><a href="/supply/">자재 공급</a><a href="#business">사업</a></nav>
   <a class="gbtn" href="#contact">파트너 문의</a>
 </div></header>
 
@@ -136,11 +138,11 @@ footer b{color:#fff;font-weight:600}
     <div class="card"><span class="mono" style="color:var(--blue)">B2B Supply</span><span class="tag">준비 중</span>
       <svg class="ic" viewBox="0 0 48 48"><path d="M6 16l18-9 18 9v16l-18 9-18-9z"/><path d="M6 16l18 9 18-9M24 25v16"/></svg>
       <h3>설비 자재 공급</h3><p>보일러·온수기·각방 제어·배관 자재를 설비·인테리어 업체에 공급합니다.</p>
-      <ul><li>여러 브랜드를 한 곳에서 주문</li><li>모델명으로 찾는 호환 부속</li><li>화물 직배송으로 현장까지</li></ul></div>
+      <ul><li>여러 브랜드를 한 곳에서 주문</li><li>모델명으로 찾는 호환 부속</li><li>화물 직배송으로 현장까지</li></ul><a href="/supply/" style="margin-top:1.25rem;color:var(--blue);font-weight:600">자재 공급 안내 →</a></div>
     <div class="card"><span class="mono" style="color:var(--blue)">Software</span><span class="tag">2027 출시 예정</span>
       <svg class="ic" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3"/><path d="M15 16h18M15 23h18M15 30h10"/><circle cx="34" cy="34" r="7" fill="#fff"/><path d="M31 34l2 2 4-4"/></svg>
       <h3>ONLOOP</h3><p>설비 현장을 위한 업무 솔루션. 작업·사진·견적·서류를 한곳에서 관리합니다.</p>
-      <ul><li>기사용 현장 앱, 사무실용 관리 화면</li><li>필수 사진·서류 누락 알림</li><li>실제 시공 현장에서 먼저 쓰며 다듬는 중</li></ul></div>
+      <ul><li>기사용 현장 앱, 사무실용 관리 화면</li><li>필수 사진·서류 누락 알림</li><li>실제 시공 현장에서 먼저 쓰며 다듬는 중</li></ul><a href="/onloop/" style="margin-top:1.25rem;color:var(--blue);font-weight:600">ONLOOP 소개 →</a></div>
     <div class="card"><span class="mono" style="color:var(--blue)">Education</span><span class="tag">준비 중</span>
       <svg class="ic" viewBox="0 0 48 48"><path d="M4 18l20-10 20 10-20 10z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/></svg>
       <h3>기술 교육</h3><p>춘천에 기술 실증·교육센터를 추진하고 있습니다. 직접 시험해 검증한 방식을 기술자에게 전합니다.</p>
@@ -167,7 +169,7 @@ footer b{color:#fff;font-weight:600}
     <label>관심 분야<select name="topic"><option>설비 자재 공급</option><option>ONLOOP 도입 예약</option><option>기술 교육</option><option>제휴·기타</option></select></label>
     <label class="full">내용<textarea name="message" placeholder="필요한 품목, 회사 규모, 문의 내용을 적어 주세요"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="full agree"><input type="checkbox" name="agree" required><span>문의 응대를 위해 회사명·담당자·연락처·내용을 수집하며, 문의 처리 후 3년간 보관합니다. 동의하지 않으면 문의를 남기실 수 없습니다.</span></label>
+    <label class="full agree"><input type="checkbox" name="agree" required><span>문의 응대를 위해 회사명·담당자·연락처·내용을 수집하며, 문의 처리 후 3년간 보관합니다. 동의하지 않으면 문의를 남기실 수 없습니다. <a href="/privacy/" style="color:var(--blue);text-decoration:underline">개인정보처리방침</a></span></label>
     <button class="send" type="submit">문의 보내기</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
@@ -175,7 +177,8 @@ footer b{color:#fff;font-weight:600}
 </main>
 
 <footer><div class="w">
-  <div style="line-height:1.9"><b>주식회사 윤에스엔씨</b> · 대표이사 최현민 · 사업자등록번호 824-87-03535<br>본점 강원특별자치도 춘천시 충혼길52번길 10, 3층 305호-139 (온의동, 드림타워)<br>전화 010-9776-9450 · 메일 ysnc@snc9450.com</div>
+  <div style="line-height:1.9"><b>주식회사 윤에스엔씨</b> · 대표이사 최현민 · 사업자등록번호 824-87-03535<br>본점 강원특별자치도 춘천시 충혼길52번길 10, 3층 305호-139 (온의동, 드림타워)<br>전화 010-9776-9450 · 메일 ysnc@snc9450.com
+    <nav class="fnav" aria-label="바닥글 메뉴"><a href="/about/">회사 소개</a><a href="/onloop/">ONLOOP</a><a href="/supply/">자재 공급</a><a href="/privacy/"><b>개인정보처리방침</b></a></nav></div>
   <div>© 2026 Yoon S&amp;C Co., Ltd.</div>
 </div></footer>
 
