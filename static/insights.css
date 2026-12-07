@@ -44,3 +44,16 @@
 .ins-go .ic{width:18px;height:18px}
 .ins-news{display:grid;gap:var(--s4)}
 @media (min-width:960px){.ins-news{grid-template-columns:1fr 1.1fr;align-items:start}}
+/* 휴대폰: 비교표를 옆으로 밀지 않고 항목별 카드로 (마지막 칸까지 한눈에) */
+@media (max-width:559px){
+ .tbl{overflow:visible;border:1px solid var(--line);border-radius:10px}
+ .tbl table{min-width:0;width:100%;border:0}
+ .tbl thead{display:none}
+ .tbl table,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto}
+ .tbl tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+ .tbl tr:last-child{border-bottom:0}
+ .tbl th[scope=row]{padding:0 0 4px;border:0;background:none;font-size:17px;white-space:normal}
+ .tbl td{padding:4px 0;border:0;font-size:15px;line-height:1.6}
+ .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.02em;color:var(--muted);margin-top:6px}
+ .tbl td[data-l]:last-child::before{color:var(--accent-ink)}
+}
