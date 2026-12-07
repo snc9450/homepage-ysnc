@@ -1,0 +1,46 @@
+/* 윤에스엔씨 '현장 자동화 이야기'(/insights/) — v2.css·sub.css 다음에 연결. tools/build_insights.py 가 쓰는 모양만. */
+.ins-meta{margin-top:var(--s2)!important;font-size:15px!important;color:var(--muted)}
+.ins-doc{max-width:760px}
+.ins-doc>p,.ins-doc li{line-height:1.75;word-break:keep-all}
+.ins-answer{border:1px solid var(--line-strong);border-left:3px solid var(--accent);border-radius:var(--r-card);background:var(--surface);padding:var(--s3);margin:0 0 var(--s5)}
+.ins-answer b{display:block;font-size:13px;letter-spacing:.16em;color:var(--accent-ink);margin-bottom:8px}
+.ins-answer ol{margin:0;padding-left:1.3em}
+.ins-answer li{font-size:17px;line-height:1.7}
+.ins-answer li+li{margin-top:6px}
+.ins-steps{list-style:none;counter-reset:s;padding:0!important;margin:var(--s2) 0;display:grid;gap:10px}
+.ins-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 54px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ins-steps li+li{margin-top:0!important}
+.ins-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:8px;background:var(--accent-strong);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.ins-steps b{display:block;margin-bottom:2px}
+.ins-steps span{color:var(--muted);font-size:16px;line-height:1.65}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.tbl table{min-width:520px;margin:0}
+.tbl th[scope=row]{white-space:nowrap;background:var(--surface)}
+.soon{display:inline-block;margin-left:4px;font-size:12px;padding:1px 7px;border-radius:6px;border:1px dashed var(--line-strong);color:var(--muted);white-space:nowrap}
+.ins-fine{font-size:14px!important;color:var(--muted)!important;margin-top:8px}
+.ins-doc .faq{margin-top:8px}
+.ins-doc .faq p{color:var(--muted);margin:0 0 18px;line-height:1.7}
+.ins-next{margin:var(--s5) 0 0;padding:var(--s3);border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line)}
+.ins-next>b{display:block;margin-bottom:12px}
+.ins-next p{margin:var(--s2) 0 0}
+.ins-flow{list-style:none;counter-reset:f;margin:0;padding:0!important;display:grid;gap:8px}
+.ins-flow li{counter-increment:f;display:flex;gap:10px;align-items:baseline;margin:0!important}
+.ins-flow li::before{content:counter(f);color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums;min-width:1em}
+.ins-flow b{white-space:nowrap}
+.ins-flow span{color:var(--muted);font-size:15px}
+@media (min-width:900px){
+  .ins-next-wide .ins-flow{grid-template-columns:repeat(5,1fr);gap:12px}
+  .ins-next-wide .ins-flow li{flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+}
+.ins-more{padding-left:1.2em}
+.ins-more a{color:var(--accent-ink)}
+.ins-grid{display:grid;gap:var(--s2)}
+@media (min-width:768px){.ins-grid{grid-template-columns:repeat(3,1fr);gap:var(--s3)}}
+.ins-card{display:flex;flex-direction:column;gap:10px;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.ins-card:hover,.ins-card:focus-visible{border-color:var(--accent)}
+.ins-card h2{font-size:21px;line-height:1.4;margin:0;letter-spacing:-.015em}
+.ins-card p{color:var(--muted);font-size:16px;line-height:1.65;margin:0;flex:1}
+.ins-go{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font-weight:600}
+.ins-go .ic{width:18px;height:18px}
+.ins-news{display:grid;gap:var(--s4)}
+@media (min-width:960px){.ins-news{grid-template-columns:1fr 1.1fr;align-items:start}}
