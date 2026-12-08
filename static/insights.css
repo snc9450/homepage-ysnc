@@ -57,3 +57,20 @@
  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.02em;color:var(--muted);margin-top:6px}
  .tbl td[data-l]:last-child::before{color:var(--accent-ink)}
 }
+/* 전자책 사전 알림(/ebook/) */
+.eb-books{display:grid;gap:var(--s3)}
+@media (min-width:900px){.eb-books{grid-template-columns:repeat(2,1fr)}}
+.eb-book{display:flex;flex-direction:column;gap:14px;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.eb-top{display:flex;gap:16px;align-items:flex-start}
+.eb-cover{flex:0 0 72px;height:96px;border-radius:6px;background:linear-gradient(160deg,var(--accent-strong),#0b0d12);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.eb-book h3{margin:4px 0 6px;font-size:21px;line-height:1.4;letter-spacing:-.015em;word-break:keep-all}
+.eb-book .eb-who{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.eb-toc{margin:0;padding-left:1.4em}
+.eb-toc li{line-height:1.7;font-size:16px;word-break:keep-all}
+.eb-toc li+li{margin-top:4px}
+.eb-date{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--accent-ink);white-space:nowrap}
+.eb-gift{display:grid;gap:var(--s3)}
+@media (min-width:900px){.eb-gift{grid-template-columns:1.1fr 1fr;align-items:start}}
+.eb-gift ul{margin:0;padding-left:1.2em}
+.eb-gift li{line-height:1.7;margin-top:6px;word-break:keep-all}
+.ins-news select{width:100%}
