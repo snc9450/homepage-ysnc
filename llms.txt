@@ -16,3 +16,8 @@
 
 ## 회사
 - [회사 소개](https://yoon-snc.pages.dev/about/)
+
+## 전체 쪽 목록 (자동 갱신 — tools/build_sitemaps.py)
+
+### ONLOOP
+- [ONLOOP 사전예약 환불 규정](https://yoon-snc.pages.dev/onloop/refund/): ONLOOP 사전예약(1만 원) 환불 규정 — 정식 오픈 전 언제든 전액 환불, 첫 달 구독료 1만 원 차감, 오픈 후 7일 안 미구독 시 전액 환불, 오픈 3개월 넘게 지연 시 전원 전액 환불.
