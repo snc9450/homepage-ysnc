@@ -74,3 +74,11 @@
 .eb-gift ul{margin:0;padding-left:1.2em}
 .eb-gift li{line-height:1.7;margin-top:6px;word-break:keep-all}
 .ins-news select{width:100%}
+/* G12: 목록 쪽 두 묶음(정보 글·자동화 기록) + 카드 제목 h3 */
+.ins-sec{font-size:24px;line-height:1.35;margin:0 0 8px;letter-spacing:-.015em}
+.ins-sec~.ins-sec{margin-top:var(--s5)}
+.ins-sec-lead{color:var(--muted);margin:0 0 var(--s3);line-height:1.7;word-break:keep-all}
+.ins-sec+.ins-grid{margin-top:var(--s3)}
+.ins-card h3{font-size:21px;line-height:1.4;margin:0;letter-spacing:-.015em;word-break:keep-all}
+.ins-doc h3{margin-top:var(--s3)}
+.ins-answer p{font-size:17px;line-height:1.7;margin:0}
