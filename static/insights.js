@@ -7,7 +7,7 @@
     if(f.website.value){m.textContent='신청되었습니다.';return}
     var email=f.email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='메일 주소를 확인해 주세요.';f.email.focus();return}
-    if(!f.agree.checked){m.textContent='개인정보 수집에 동의해 주세요.';return}
+    if(!f.agree.checked){m.textContent='개인정보 수집에 동의해 주세요.';f.agree.focus();return}
     var topics=[].map.call(f.querySelectorAll('input[name=topic]:checked'),function(x){return x.value});
     var d=f.dataset,kind=d.type||'newsletter';
     var data={email:email,company:f.company.value.trim(),topics:topics.join(', '),agree:true,page:location.href,where:d.where||''};
