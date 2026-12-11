@@ -48,7 +48,7 @@
 @media (max-width:559px){
  .tbl{overflow:visible;border:1px solid var(--line);border-radius:10px}
  .tbl table{min-width:0;width:100%;border:0}
- .tbl thead{display:none}
+ .tbl thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
  .tbl table,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto}
  .tbl tr{padding:14px 16px;border-bottom:1px solid var(--line)}
  .tbl tr:last-child{border-bottom:0}
