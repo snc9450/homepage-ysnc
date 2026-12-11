@@ -226,6 +226,7 @@
 </div>
 <script>
 (function(){
+  function tfetch(u,o,ms){if(!window.AbortController)return fetch(u,o);var a=new AbortController(),t=setTimeout(function(){a.abort()},ms||12000);o=o||{};o.signal=a.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
   // 문의 폼 (헤더·메뉴·등장 효과는 /static/v2-graphics.js 가 맡음)
   var f=document.getElementById('f'),m=document.getElementById('msg'),busy=false;
   f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
@@ -237,7 +238,7 @@
     if(!c.url||!c.anon){m.textContent='온라인 접수를 준비하고 있습니다. 010-9776-9450 또는 ysnc@snc9450.com 으로 연락 주세요.';return}
     delete data.website;['utm_source','utm_medium','utm_campaign','utm_term','utm_content','first_page','landing_page'].forEach(function(k){delete data[k]});data.agree=true;data.page=location.href;
     busy=true;m.textContent='보내는 중…';
-    fetch(c.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:c.anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'ysnc',payload:{form:'ysnc-partner',data:data,track:(window.LeadTrack?window.LeadTrack.get():{})}})})
+    tfetch(c.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:c.anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'ysnc',payload:{form:'ysnc-partner',data:data,track:(window.LeadTrack?window.LeadTrack.get():{})}})})
      .then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='접수되었습니다. 담당자가 연락드리겠습니다.'})
      .catch(function(){m.textContent='접수하지 못했습니다. 잠시 후 다시 시도하시거나 010-9776-9450 으로 연락 주세요.'})
      .then(function(){busy=false})});

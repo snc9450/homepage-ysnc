@@ -288,6 +288,7 @@
 </div>
 <script>
 (function(){
+  function tfetch(u,o,ms){if(!window.AbortController)return fetch(u,o);var a=new AbortController(),t=setTimeout(function(){a.abort()},ms||12000);o=o||{};o.signal=a.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
   var f=document.getElementById('rf'),m=document.getElementById('rmsg'),busy=false;
   f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
     if(f.website.value){m.textContent='접수되었습니다.';return}
@@ -299,7 +300,7 @@
     var c=window.ONLOOP||{};
     if(!c.url||!c.anon){m.textContent='온라인 신청을 준비하고 있습니다. 010-9776-9450 또는 ysnc@snc9450.com 으로 연락 주세요.';return}
     busy=true;m.textContent='보내는 중…';
-    fetch(c.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:c.anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'ysnc',payload:{type:'preorder',form:'ysnc-onloop-preorder',data:data,track:(window.LeadTrack?window.LeadTrack.get():{})}})})
+    tfetch(c.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{apikey:c.anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'ysnc',payload:{type:'preorder',form:'ysnc-onloop-preorder',data:data,track:(window.LeadTrack?window.LeadTrack.get():{})}})})
      .then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='사전예약 신청이 접수되었습니다. 아직 결제는 되지 않았으며, 결제가 열리면 결제 방법과 함께 먼저 연락드리겠습니다.'})
      .catch(function(){m.textContent='접수하지 못했습니다. 잠시 후 다시 시도하시거나 010-9776-9450 으로 연락 주세요.'})
      .then(function(){busy=false})});
