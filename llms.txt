@@ -21,6 +21,7 @@
 
 ### ONLOOP
 - [ONLOOP 사전예약 환불 규정](https://yoon-snc.pages.dev/onloop/refund/): ONLOOP 사전예약(1만 원) 환불 규정 — 정식 오픈 전 언제든 전액 환불, 첫 달 구독료 1만 원 차감, 오픈 후 7일 안 미구독 시 전액 환불, 오픈 3개월 넘게 지연 시 전원 전액 환불.
+- [ONLOOP 이용약관](https://yoon-snc.pages.dev/onloop/terms/): ONLOOP 이용약관 — 월 구독(정기결제·자동 갱신), 해지 방법, 환불 규정, 서비스 범위와 책임. 주식회사 윤에스엔씨.
 
 ### insights
 - [현장 자동화 이야기](https://yoon-snc.pages.dev/insights/): 설비·시공 업체 사장님을 위한 운영 정보(견적·배차·재고·마켓 주문·방문 안내·AI 교육)와 통화 기록·현장 사진·업무 도구를 직접 자동화해 본 기록입니다.
