@@ -5,29 +5,29 @@
 /* v2 · ysnc 팔레트 — tools/build_v2.py 가 만든 파일. 직접 고치지 마세요. */
 :root {
   color-scheme: dark;
-  --bg: #0b0d12;
-  --ink: #f4f6f9;
-  --muted: #9aa3b5;
-  --surface: #151a24;
-  --card: #11151d;
-  --win-off: #11151d;
-  --line: rgba(244,246,249,.10);
-  --line-strong: rgba(244,246,249,.24);
-  --accent: #3b6cff;
-  --accent-strong: #2f5ce8;
-  --accent-hover: #2550d6;
-  --accent-ink: #6f93ff;
-  --band: #151a24;
-  --band-muted: #9aa3b5;
-  --band-btn: #2f5ce8;
+  --bg: #0D1726;
+  --ink: #F7F9FC;
+  --muted: #A3AEC2;
+  --surface: #152238;
+  --card: #111C2F;
+  --win-off: #111C2F;
+  --line: rgba(247,249,252,.10);
+  --line-strong: rgba(247,249,252,.24);
+  --accent: #4169F5;
+  --accent-strong: #4169F5;
+  --accent-hover: #3558D9;
+  --accent-ink: #7D9BFF;
+  --band: #152238;
+  --band-muted: #A3AEC2;
+  --band-btn: #4169F5;
   --band-btn-ink: #ffffff;
-  --ftr-bg: #07080c;
-  --ftr-ink: #9aa3b5;
-  --ftr-strong: #f4f6f9;
-  --hdr-bg: rgba(11,13,18,0);
-  --hdr-bg-scrolled: rgba(11,13,18,.9);
-  --focus: #6f93ff;
-  --focus-soft: rgba(59,108,255,.28);
+  --ftr-bg: #08101C;
+  --ftr-ink: #A3AEC2;
+  --ftr-strong: #F7F9FC;
+  --hdr-bg: rgba(13,23,38,0);
+  --hdr-bg-scrolled: rgba(13,23,38,.9);
+  --focus: #7D9BFF;
+  --focus-soft: rgba(65,105,245,.30);
 }
 
 :root {

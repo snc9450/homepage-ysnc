@@ -6,10 +6,10 @@
 
 /* 1) 옛 변수 → v2 값 (옛 이름 그대로 써야 페이지 안 규칙이 따라온다) */
 :root, :root[data-theme] {
-  --surface: #11151d;            /* 옛 '카드 흰 면' */
-  --accent-soft: #151a24;     /* 옛 '옅은 강조 면' → v2 보조면 */
-  --accent: #2f5ce8;    /* 옛 버튼 바탕(흰 글씨) → 대비 AA 되는 진한 포인트 */
-  --warm: #2f5ce8;
+  --surface: #111C2F;            /* 옛 '카드 흰 면' */
+  --accent-soft: #152238;     /* 옛 '옅은 강조 면' → v2 보조면 */
+  --accent: #4169F5;    /* 옛 버튼 바탕(흰 글씨) → 대비 AA 되는 진한 포인트 */
+  --warm: #4169F5;
   --ok: #2c7653;
   --display: var(--font); --display-w: 750;
   --body: var(--font);
@@ -19,9 +19,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0b0d12; --ink: #f4f6f9; --muted: #9aa3b5; --line: rgba(244,246,249,.10);
-    --accent-ink: #6f93ff;
-    --surface: #11151d; --accent-soft: #151a24; --accent: #2f5ce8; --warm: #2f5ce8;
+    --bg: #0D1726; --ink: #F7F9FC; --muted: #A3AEC2; --line: rgba(247,249,252,.10);
+    --accent-ink: #7D9BFF;
+    --surface: #111C2F; --accent-soft: #152238; --accent: #4169F5; --warm: #4169F5;
     --ok: #2c7653;
   }
 }
