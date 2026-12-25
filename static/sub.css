@@ -19,7 +19,7 @@
 @media (min-width:1024px){.ph .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}}
 .ph h1{margin:var(--s2) 0 var(--s2);max-width:14em}
 .ph p{font-size:1.12em;color:var(--muted);max-width:52ch;margin:0}
-.ph .tag{display:inline-flex;margin-top:var(--s3);font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ph .tag{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s3);font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
 
 /* ---------- 섹션 머리 .sh ---------- */
 .sh{max-width:720px;margin-bottom:var(--s5)}
