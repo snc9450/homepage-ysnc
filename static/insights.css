@@ -13,7 +13,7 @@
 .ins-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:8px;background:var(--accent-strong);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .ins-steps b{display:block;margin-bottom:2px}
 .ins-steps span{color:var(--muted);font-size:16px;line-height:1.65}
-.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.tbl{overflow-x:auto;margin:12px 0}
 .tbl table{min-width:520px;margin:0}
 .tbl th[scope=row]{white-space:nowrap;background:var(--surface)}
 .soon{display:inline-block;margin-left:4px;font-size:12px;padding:1px 7px;border-radius:6px;border:1px dashed var(--line-strong);color:var(--muted);white-space:nowrap}
