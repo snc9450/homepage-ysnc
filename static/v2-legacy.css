@@ -190,3 +190,16 @@ body.v2 { background: var(--bg); color: var(--ink); }
 @media (max-width: 760px) { .v2 p.label > a { display: inline-block; padding: 13px 4px; margin: -13px -4px; } }  /* 12/18 6시: 에러코드 쪽 '다른 브랜드: 경동나비엔 · 린나이 · 귀뚜라미' 링크 누름 높이 18→42px (줄 높이·배치 그대로) */
 
 @media (max-width: 760px) { .v2 span[style*="font-size:.92rem"] > a, .v2 p.fz-src a, .v2 p > a[href$="replace/index.html"] { display: inline-block; padding: 13px 4px; margin: -13px -4px; } }
+
+/* 12/28 4호기 X9(한 손 기사·작은 폰 320px): 머리줄의 「로그인」「자사몰」이 첫 줄에 못 들어가 한 줄 더 생겨
+   위에 붙어 다니는 머리줄이 173px(320×568 화면의 30%)이 되고, 아래 막대 「시공 상담 신청」으로 내려간 접수 제목을 가리던 것.
+   375px 미만(총판은 360~374px 에서도 같은 문제)에서만 간격·회사 이름 글씨를 조금 줄여 한 줄에 넣는다(누름 칸 44px 그대로). */
+@media (max-width: 374px) {
+  .v2 .top .wrap { column-gap: 8px; padding-left: 16px; padding-right: 16px; }
+  .v2 .top .brand { font-size: 16px; }
+}
+/* 같은 회차: 휴대폰(≤760px)에서는 머리줄이 메뉴 줄까지 두 줄(121px)인데 화면 안 이동 여백은 한 줄(64px) 기준이라
+   아래 막대 「시공 상담 신청」을 누르면 접수 제목이 머리줄 밑에 숨었다 → 두 줄 높이+16px 로. */
+@media (max-width: 760px) {
+  html:has(> body.v2 > header.top) { scroll-padding-top: 137px; }
+}
