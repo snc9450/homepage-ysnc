@@ -57,3 +57,9 @@ a{color:var(--deep);text-underline-offset:.2em}.w{max-width:1200px;margin:0 auto
 .ask{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.end .bs{margin-top:0}.or2{margin:18px 0 0!important}.or2 a{color:#fff;display:inline-block;padding:10px 0;font-weight:700}
 @media(max-width:860px){.fee{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.ask .bt,.end .bs .bt,.ht .bs .bt{width:100%}}
 .ht h1{font-size:clamp(2.05rem,3.9vw,3.25rem);line-height:1.2}.nw{white-space:nowrap}
+
+/* 바닥글 사업자정보 (X25 — 값은 /static/config.js, tools/ysnc_biz.py 가 넣음) */
+.ft .biz{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 6px;font-size:15px}
+.ft .biz dt{color:#A3AEC2}.ft .biz dd{margin:0;overflow-wrap:anywhere}
+.ft .biz a{padding:0;min-height:0}
+.ftl{max-width:620px}

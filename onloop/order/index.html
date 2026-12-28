@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 만든 도구: tools/build_ysnc_pay.py (X25 토스 심사 화면). 손으로 고치지 말고 도구를 고쳐 다시 돌리세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ONLOOP 주문 | 주식회사 윤에스엔씨</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D1726">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/next/next.css">
+<link rel="stylesheet" href="/onloop/order/pay.css">
+<script src="/static/track.js" defer></script>
+<script src="/static/ads-config.js" defer></script>
+<script src="/static/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd"><div class="w">
+<a class="lg" href="/"><svg class="mk" viewBox="0 0 112 112" aria-hidden="true"><g transform="translate(56 0)"><polygon points="0,0 43,24.83 0,49.66 -43,24.83" fill="#4169F5"/><polygon points="-48,33.5 -5,58.33 -5,112 -48,87.17" fill="#F7F9FC"/><polygon points="48,33.5 5,58.33 5,90.33 34,73.59 34,82.59 5,99.33 5,112 48,87.17 48,54.5 19,71.25 19,62.75 48,46" fill="#F7F9FC"/></g></svg><span>주식회사 윤에스엔씨</span></a>
+<nav aria-label="주 메뉴"><a href="/onloop/">ONLOOP</a><a href="/onloop/#price">요금</a><a href="/onloop/order/" aria-current=page>주문</a><a href="/onloop/app/">로그인</a></nav>
+<a class="bt wh" href="tel:010-9776-9450">전화 010-9776-9450</a>
+</div></header>
+<main id="main">
+<section class="w top pay-top"><p class="crumb"><a href="/onloop/">ONLOOP</a> · <a href="/onloop/#price">요금</a></p><h1>ONLOOP 주문</h1>
+<p>요금제를 고르고 주문서를 쓰면 카드 결제창이 열립니다. 월 요금은 매월 자동 결제(정기결제)이며 언제든 해지할 수 있고, 남은 기간은 날짜만큼 나누어 환불합니다(<a href="/onloop/refund/">환불 규정</a>).</p>
+<p class="pay-note" id="mode" role="note">정식 출시 전 화면입니다. 결제창은 테스트 모드로만 열리며 실제 돈은 나가지 않습니다.</p></section>
+<form class="w pay" id="order" novalidate>
+<fieldset class="cf"><legend><span class="no">1</span>요금제 고르기</legend><label class="op plan"><input type="radio" name="plan" value="basic" checked><span><b>BASIC</b><em>기사 3명까지</em>
+<strong class="pp">월 99,000원</strong><small>VAT 별도 · 연 결제 1,089,000원(1개월 무료)</small>
+<ul><li>상담 접수함 — 홈페이지 문의가 바로 쌓임</li><li>견적서 합계 자동 계산·인쇄·PDF</li><li>기사 현장 앱·필수 사진 체크</li><li>고객 카드·이력, 엑셀 고객 가져오기</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="pro"><span><b>PRO</b><em>기사 10명까지 · 사무실 있는 업체</em>
+<strong class="pp">월 290,000원</strong><small>VAT 별도 · 연 결제 3,190,000원(1개월 무료)</small>
+<ul><li>BASIC 기능 전부</li><li>기사 배정·주간 일정</li><li>대표·사무실·기사 역할별 현황 화면</li><li>기사별 작업 실적·월급 계산</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="business"><span><b>BUSINESS</b><em>기사 11명 이상 · 단지 계약 업체</em>
+<strong class="pp">월 590,000원</strong><small>VAT 별도 · 연 결제 6,490,000원(1개월 무료)</small>
+<ul><li>PRO 기능 전부 · 기사 수 제한 없음</li><li>단지 관리 — 단지·계약서·영업 기록</li><li>관리사무소 화면(세대 이름·전화 안 보임)</li><li>업종 맞춤 세팅</li></ul></span></label>
+<div class="cyc" role="radiogroup" aria-label="결제 주기"><label class="op"><input type="radio" name="cycle" value="month" checked><span><b>월 결제</b>매월 자동 결제</span></label>
+<label class="op"><input type="radio" name="cycle" value="year"><span><b>연 결제</b>1년치 한 번에 · 11개월 요금</span></label></div>
+<label class="ck2"><input type="checkbox" name="setup" checked><span>도입비 300,000원(1회 · VAT 별도) — 처음 시작하는 회사</span></label></fieldset>
+
+<div class="sum cf" aria-labelledby="sum-h"><h2 id="sum-h">결제 금액</h2>
+<dl><dt id="l-plan">요금</dt><dd id="v-plan">-</dd><dt>도입비</dt><dd id="v-setup">-</dd><dt>공급가 합계</dt><dd id="v-net">-</dd><dt>부가세(10%)</dt><dd id="v-vat">-</dd></dl>
+<p class="tot"><span>결제하실 금액</span><b id="v-tot" aria-live="polite">-</b></p>
+<p class="sm" id="v-next">다음 달부터 -</p></div>
+
+<fieldset class="cf fm"><legend><span class="no">2</span>주문서</legend>
+<p class="sm" id="sample-note" hidden>심사용 예시 값이 들어 있습니다(가짜 이름·번호).</p>
+<div class="two"><label>회사 이름<input name="company" autocomplete="organization" required></label><label>주문자 성함<input name="name" autocomplete="name" required></label></div>
+<div class="two"><label>휴대폰<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label><label>이메일<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="hong@example.com" required></label></div>
+<label>회사 주소<input name="addr" autocomplete="street-address" required></label>
+<label class="ck"><input type="checkbox" name="agree" required><span>주문 내용과 정기결제(매월 자동 결제, 해지 전까지 이어짐)를 확인했고 <a href="/onloop/terms/">이용약관</a>·<a href="/onloop/refund/">환불 규정</a>·<a href="/privacy/">개인정보처리방침</a>에 동의합니다.</span></label>
+</fieldset>
+
+<fieldset class="cf"><legend><span class="no">3</span>결제</legend>
+<p class="sm">첫 결제는 카드 결제창에서, 다음 달부터의 자동 결제는 카드 등록으로 합니다. 카드 번호는 토스페이먼츠 창에서만 입력하며 우리 회사는 받지 않습니다.</p>
+<button class="bt bl wd" type="button" id="pay">카드로 결제하기</button>
+<button class="bt ln wd" type="button" id="bill">정기결제 카드 등록</button>
+<p class="ms" id="ms" role="status"></p></fieldset>
+</form>
+<script type="application/json" id="plans">{"plans": [{"id": "basic", "name": "BASIC", "month": 99000, "year": 1089000}, {"id": "pro", "name": "PRO", "month": 290000, "year": 3190000}, {"id": "business", "name": "BUSINESS", "month": 590000, "year": 6490000}], "setup": 300000}</script>
+</main>
+<footer class="ft"><div class="w">
+<div><strong>주식회사 윤에스엔씨</strong><p>업무 앱 ONLOOP · AI 교육 · 설비 자재</p>
+<p><a href="tel:010-9776-9450">010-9776-9450</a> · <a href="mailto:ysnc@snc9450.com">ysnc@snc9450.com</a></p></div>
+<div class="ftl"><dl class="biz" data-biz><dt>상호</dt><dd>주식회사 윤에스엔씨</dd><dt>대표자</dt><dd>최현민</dd><dt>사업자등록번호</dt><dd>824-87-03535</dd><dt>통신판매업 신고번호</dt><dd>신고 준비 중(2027년 1월)</dd><dt>주소</dt><dd>강원특별자치도 춘천시 충혼길52번길 10, 3층 305호-139 (온의동, 드림타워)</dd><dt>전화</dt><dd><a href="tel:010-9776-9450">010-9776-9450</a></dd><dt>메일</dt><dd><a href="mailto:ysnc@snc9450.com">ysnc@snc9450.com</a></dd></dl>
+<p><a href="/supply/">자재 공급</a><a href="/onloop/terms/">이용약관</a><a href="/onloop/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></p></div>
+</div></footer>
+<script src="/static/config.js"></script>
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<script src="/onloop/order/pay.js" defer></script>
+<script src="/static/site-notice.js" defer></script>
+</body>
+</html>

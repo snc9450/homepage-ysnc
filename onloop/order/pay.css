@@ -1,0 +1,28 @@
+/* ONLOOP 주문·로그인 (X25) — next.css 위에 얹는 것만. 휴대폰 먼저 */
+.crumb{font-size:15px;color:var(--mut)}.crumb a{color:inherit;display:inline-block;min-height:44px;line-height:44px}
+.pay-top h1{font-size:clamp(30px,5vw,44px);line-height:1.2}
+.pay-note{margin-top:14px;border-left:4px solid var(--blue);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;color:var(--ink)!important;font-weight:600}
+.pay,.pay-one{display:grid;gap:20px;padding-bottom:72px}
+.pay-one{max-width:560px}
+.pay fieldset{margin:0;min-width:0}
+.pay legend{display:flex;align-items:center;gap:10px}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:16px}
+.plan ul{margin:10px 0 0;padding-left:1.1em;font-size:15px;color:var(--mut)}
+.plan em{display:block;font-style:normal;font-size:15px}
+.plan .pp{display:block;margin-top:8px;font-size:22px;color:var(--ink)}
+.plan small{display:block;font-size:14px;color:var(--mut)}
+.cyc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sum h2{font-size:22px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0 0}
+.sum dt{color:var(--mut)}.sum dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);margin-top:14px;padding-top:12px;font-weight:800}
+.tot b{font-size:clamp(24px,5vw,30px);color:var(--deep)}
+.sm{font-size:15px;color:var(--mut)}.sm a,.nt a:not(.bt){color:var(--deep);display:inline-block;min-height:44px;line-height:44px}
+.nt{color:var(--mut)}
+.pay .bt+.bt{margin-top:10px}
+.pay .bt.ln,.pay-one .bt.ln{border:2px solid var(--deep);color:var(--deep);background:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs button{min-height:52px;border:0;background:#fff;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+@media(min-width:900px){.pay{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.pay .sum{position:sticky;top:20px;grid-column:2;grid-row:1/span 3}.pay fieldset{grid-column:1}}
+@media(max-width:420px){.two{grid-template-columns:1fr}.cyc{grid-template-columns:1fr}}
