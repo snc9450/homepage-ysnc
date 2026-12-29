@@ -35,9 +35,9 @@
       var bad=!f.company.value.trim()?[f.company,'회사 이름을']:!f.elements.name.value.trim()?[f.elements.name,'성함을']:f.phone.value.replace(/\D/g,'').length<9?[f.phone,'전화번호를 숫자로']:null;
       if(bad){ms.textContent=bad[1]+' 적어 주세요.';bad[0].setAttribute('aria-invalid','true');bad[0].focus();return}
       if(!f.agree.checked){ms.textContent='개인정보 수집에 동의해 주셔야 답을 드릴 수 있습니다.';f.agree.focus();return}
-      var c=window.ONLOOP||{};if(!c.url||!c.anon){ms.textContent='지금은 온라인 접수가 되지 않습니다. 010-9776-9450 으로 전화 주세요.';return}
+      var c=window.ONLOOP||{};if(!c.url||!c.anon){ms.textContent='지금은 온라인 접수가 되지 않습니다. ysnc@snc9450.com 으로 보내 주세요.';return}
       var d={company:f.company.value,name:f.elements.name.value,phone:f.phone.value,topic:f.topic.value,message:(f.pick.value?'['+f.pick.value+'] ':'')+f.message.value,agree:true,page:location.origin+location.pathname};
       busy=true;ms.textContent='보내는 중입니다.';var a=new AbortController(),tm=setTimeout(function(){a.abort()},12000);
       fetch(c.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',signal:a.signal,headers:{apikey:c.anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'ysnc',payload:{form:'ysnc-partner',data:d,track:{}}})})
-       .then(function(r){if(!r.ok)throw 0;f.reset();ms.textContent='접수되었습니다. 남겨 주신 번호로 연락드리겠습니다.'}).catch(function(){ms.textContent='보내지 못했습니다. 잠시 뒤 다시 누르시거나 010-9776-9450 으로 전화 주세요.'}).then(function(){clearTimeout(tm);busy=false})})}
+       .then(function(r){if(!r.ok)throw 0;f.reset();ms.textContent='접수되었습니다. 남겨 주신 번호로 연락드리겠습니다.'}).catch(function(){ms.textContent='보내지 못했습니다. 잠시 뒤 다시 누르시거나 ysnc@snc9450.com 으로 보내 주세요.'}).then(function(){clearTimeout(tm);busy=false})})}
 })();

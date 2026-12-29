@@ -33,7 +33,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = check(f);
-      say($('.ms', f), bad ? bad : 'ONLOOP는 2027년 1월 출시 목표입니다. 출시 때 사전예약하신 회사부터 계정을 열어 드립니다. 입력하신 내용은 보내지 않았습니다.');
+      say($('.ms', f), bad ? bad : '계정은 도입 신청을 남기신 회사부터 차례로 열어 드립니다. 입력하신 내용은 보내지 않았습니다.');
     });
   });
 
@@ -140,7 +140,7 @@
           else if (j.error === 'not_configured' || j.error === 'test_only') say($('#dp'), '테스트 결제창 확인 화면입니다. 결제 승인(서버) 연결 전이라 실제로 청구되지 않습니다.');
           else { say($('#dh'), '결제가 승인되지 않았습니다'); say($('#dp'), (j.message || '금액이나 주문 번호를 확인하지 못했습니다.') + ' 돈은 나가지 않았습니다.'); }
         })
-        .catch(function () { say($('#dh'), '결제 확인이 끝나지 않았습니다'); say($('#dp'), '연결이 끊겼습니다. 다시 결제하지 마시고 010-9776-9450으로 알려 주세요.'); });
+        .catch(function () { say($('#dh'), '결제 확인이 끝나지 않았습니다'); say($('#dp'), '연결이 끊겼습니다. 다시 결제하지 마시고 ysnc@snc9450.com 으로 알려 주세요.'); });
     }
     rows.forEach(function (r) { var t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = r[0]; d.textContent = r[1]; dd.appendChild(t); dd.appendChild(d); });
   }
