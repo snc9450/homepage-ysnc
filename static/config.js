@@ -13,6 +13,6 @@ window.YSNC = {
     "mail": "ysnc@snc9450.com"
   },
   "toss": {
-    "clientKey": ""
+    "clientKey": "test_ck_c19EoGaVwUCdPqP6a0dyYYEJbB6W2aXrSr"
   }
 };
