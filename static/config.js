@@ -2,7 +2,7 @@
 // 값을 바꾼 뒤 `python3 tools/ysnc_biz.py` 를 돌리면 모든 쪽 바닥글에 같은 값이 들어갑니다.
 // toss.clientKey: 토스페이먼츠 「테스트」 클라이언트 키(test_ck_ 또는 test_gck_ 로 시작)만 대표님이 넣습니다.
 //   비밀 키(test_sk_·live_sk_)는 절대 넣지 않습니다. live_ 키는 화면이 거절합니다(실제 결제 없음).
-// toss.billingClientKey: 정기결제(빌링) 상점아이디 bill_… 의 테스트 클라이언트 키. 일반 결제(pyoonsh2p5)와 키가 다름.
+// toss.billingClientKey: 정기결제(빌링) 상점아이디 bill_… 의 테스트 클라이언트 키. 일반 결제(pyoonsctwl)와 키가 다름.
 window.YSNC = {
   "biz": {
     "name": "주식회사 윤에스엔씨",
@@ -14,7 +14,7 @@ window.YSNC = {
     "mail": "ysnc@snc9450.com"
   },
   "toss": {
-    "clientKey": "test_ck_c19EoLrOKHUy2hZwdBXumnDEQZsMOQbqTB",
+    "clientKey": "test_ck_c19I3pv5gxBoQLmM0RxKIEtCvM4iRwUAG3",
     "billingClientKey": "test_ck_c19EoPSHMs7OLWW3MxM3WW8R1IZ13Q6CLr"
   }
 };
