@@ -10,6 +10,7 @@
   var cfg = (window.YSNC && window.YSNC.toss) || {};
   var key = String(cfg.clientKey || '').trim();
   var testKey = /^test_g?ck_/.test(key);
+  var billKey = String(cfg.billingClientKey || '').trim() || key;   // 정기결제는 상점아이디(bill_…)가 따로라 키도 따로
 
   function say(el, t) { if (el) el.textContent = t; }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -105,8 +106,9 @@
     $('#bill').addEventListener('click', function () {
       var ms = $('#ms'), bad = check(form); if (bad) return say(ms, bad);
       var why = toss(); if (why) return say(ms, why);
+      if (!/^test_g?ck_/.test(billKey)) return say(ms, '이 화면은 테스트 키만 씁니다. 실제 카드 등록은 정식 출시 때 열립니다.');
       var v = function (n) { return $('[name=' + n + ']', form).value.trim(); };
-      window.TossPayments(key).payment({ customerKey: customerKey() }).requestBillingAuth({
+      window.TossPayments(billKey).payment({ customerKey: customerKey() }).requestBillingAuth({
         method: 'CARD', successUrl: back + 'done/?billing=1', failUrl: back + 'fail/', customerName: v('name'), customerEmail: v('email')
       }).catch(function (e) { say(ms, '카드 등록 창이 닫혔습니다' + (e && e.message ? ' (' + e.message + ')' : '') + '. 등록되지 않았습니다.'); });
     });
