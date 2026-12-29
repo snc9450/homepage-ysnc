@@ -72,7 +72,7 @@
   function orderName(c) { return 'ONLOOP ' + c.p.name + (c.cyc === 'year' ? ' 연 결제' : ' 월 구독') + (c.setup ? ' + 도입비' : ''); }
   function customerKey() {
     var k = store('onloop_ck');
-    if (!k) { k = 'ck_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); store('onloop_ck', k); }
+    if (!k || k.length < 22) { k = 'ck_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + (Math.random().toString(36) + '0'.repeat(12)).slice(2, 14) + '-' + (Math.random().toString(36) + '0'.repeat(12)).slice(2, 14)); store('onloop_ck', k); }   // 토스: 22자 이상
     return k;
   }
   function toss() {
