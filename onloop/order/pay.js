@@ -95,7 +95,7 @@
       var ms = $('#ms'), bad = check(form); if (bad) return say(ms, bad);
       var why = toss(); if (why) return say(ms, why);
       var c = calc(), v = function (n) { return $('[name=' + n + ']', form).value.trim(); };
-      store('onloop_order', JSON.stringify({ name: orderName(c), tot: c.tot, next: c.next, cycle: c.cyc }));
+      store('onloop_order', JSON.stringify({ name: orderName(c), tot: c.tot, next: c.next, cycle: c.cyc, plan: c.p.id, setup: !!c.setup }));
       window.TossPayments(key).payment({ customerKey: customerKey() }).requestBillingAuth({
         method: 'CARD', successUrl: back + 'done/?billing=1', failUrl: back + 'fail/', customerName: v('name'), customerEmail: v('email')
       }).catch(function (e) { say(ms, '카드 등록 창이 닫혔습니다' + (e && e.message ? ' (' + e.message + ')' : '') + '. 등록되지 않았습니다.'); });
@@ -107,14 +107,36 @@
   if (dd) {
     var q = new URLSearchParams(location.search), rows = [];
     var saved = {}; try { saved = JSON.parse(store('onloop_order') || '{}'); } catch (e) { saved = {}; }
+    var put = function (list) { list.forEach(function (r) { var t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = r[0]; d.textContent = r[1]; dd.appendChild(t); dd.appendChild(d); }); };
     if (q.get('billing')) {
+      var authKey = q.get('authKey'), ck = q.get('customerKey');
+      if (authKey && window.history && history.replaceState) history.replaceState(null, '', location.pathname + '?billing=1');   // 인증 열쇠를 주소창·방문 기록에 남기지 않음
       say($('#dh'), '카드 등록 창에서 돌아왔습니다');
-      say($('#dp'), '정기결제 카드 등록 확인 화면입니다. 서버 연결 전이라 카드가 저장되거나 청구되지 않습니다.');
+      say($('#dp'), '정기결제 카드 등록 확인 화면입니다. 시험 모드라 실제로 청구되지 않습니다.');
       rows.push(['구분', '정기결제 카드 등록'], ['상품', saved.name || '-'], ['첫 자동 결제', saved.tot ? won(saved.tot) : '-'],
-        ['다음부터', saved.next ? (saved.cycle === 'year' ? '매년 ' : '매월 ') + won(saved.next) : '-'], ['결과', q.get('authKey') ? '토스 창 인증 끝' : '-']);
+        ['다음부터', saved.next ? (saved.cycle === 'year' ? '매년 ' : '매월 ') + won(saved.next) : '-']);
+      put(rows); rows = [];
+      if (!authKey || !ck || !saved.plan) { put([['결과', '등록 정보가 없습니다. 주문 화면에서 다시 해 주세요.']]); return; }
+      put([['결과', '카드 등록을 마무리하는 중…']]);
+      var last = dd.lastElementChild;
+      fetch('/api/toss-billing-issue', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ authKey: authKey, customerKey: ck, plan: saved.plan, cycle: saved.cycle, setup: saved.setup === true }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j.ok) {
+            say(last, '카드 등록 끝(시험 모드 · 청구 없음)');
+            if (j.cardMasked) put([['등록 카드', (j.cardCompany ? j.cardCompany + ' ' : '') + j.cardMasked]]);
+            say($('#dh'), '정기결제 카드가 등록되었습니다');
+          } else if (j.error === 'not_configured' || j.error === 'test_only') {
+            say(last, '토스 창 인증 끝 · 서버 키가 아직 없어 카드는 저장되지 않았습니다');
+          } else {
+            say(last, '카드 등록을 마치지 못했습니다' + (j.message ? ' (' + j.message + ')' : '') + '. 주문 화면에서 다시 해 주세요.');
+          }
+        })
+        .catch(function () { say(last, '연결이 끊겨 카드 등록을 마치지 못했습니다. 주문 화면에서 다시 해 주세요.'); });
     } else if (q.get('code')) {
       rows.push(['사유', q.get('message') || q.get('code')]);
     }
-    rows.forEach(function (r) { var t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = r[0]; d.textContent = r[1]; dd.appendChild(t); dd.appendChild(d); });
+    put(rows);
   }
 })();
