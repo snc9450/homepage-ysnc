@@ -14,7 +14,7 @@ window.YSNC = {
     "mail": "ysnc@snc9450.com"
   },
   "toss": {
-    "clientKey": "test_ck_c19I3pv5gxBoQLmM0RxKIEtCvM4iRwUAG3",
+    "clientKey": "",
     "billingClientKey": "test_ck_c19EoPSHMs7OLWW3MxM3WW8R1IZ13Q6CLr"
   }
 };

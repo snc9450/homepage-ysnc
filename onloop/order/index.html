@@ -25,18 +25,18 @@
 </div></header>
 <main id="main">
 <section class="w top pay-top"><p class="crumb"><a href="/onloop/">ONLOOP</a> · <a href="/onloop/#price">요금</a></p><h1>ONLOOP 주문</h1>
-<p>요금제를 고르고 주문서를 쓰면 카드 결제창이 열립니다. 월 요금은 매월 자동 결제(정기결제)이며 언제든 해지할 수 있고, 남은 기간은 날짜만큼 나누어 환불합니다(<a href="/onloop/refund/">환불 규정</a>).</p>
-<p class="pay-note" id="mode" role="note">지금은 시험 결제 모드입니다. 결제창을 끝까지 눌러도 실제 돈은 나가지 않습니다.</p></section>
+<p>요금제를 고르고 주문서를 쓰면 정기결제 카드 등록창이 열립니다. ONLOOP는 정기결제(자동 결제)로만 이용하며 언제든 해지할 수 있고, 남은 기간은 날짜만큼 나누어 환불합니다(<a href="/onloop/refund/">환불 규정</a>).</p>
+<p class="pay-note" id="mode" role="note">지금은 시험 결제 모드입니다. 카드 등록창을 끝까지 눌러도 실제 돈은 나가지 않습니다.</p></section>
 <form class="w pay" id="order" novalidate>
 <fieldset class="cf"><legend><span class="no">1</span>요금제 고르기</legend><label class="op plan"><input type="radio" name="plan" value="basic" checked><span><b>BASIC</b><em>기사 3명까지</em>
 <strong class="pp">월 99,000원</strong><small>VAT 별도 · 연 결제 1,089,000원(1개월 무료)</small>
 <ul><li>상담 접수함 — 홈페이지 문의가 바로 쌓임</li><li>견적서 합계 자동 계산·인쇄·PDF</li><li>기사 현장 앱·필수 사진 체크</li><li>고객 카드·이력, 엑셀 고객 가져오기</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="pro"><span><b>PRO</b><em>기사 10명까지 · 사무실 있는 업체</em>
 <strong class="pp">월 290,000원</strong><small>VAT 별도 · 연 결제 3,190,000원(1개월 무료)</small>
-<ul><li>BASIC 기능 전부</li><li>기사 배정·주간 일정</li><li>대표·사무실·기사 역할별 현황 화면</li><li>기사별 작업 실적·월급 계산</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="business"><span><b>BUSINESS</b><em>기사 11명 이상 · 단지 계약 업체</em>
+<ul><li>BASIC 기능 전부</li><li>기사 배정·주간 일정</li><li>대표·사무실·기사 역할별 현황 화면</li><li>기사별 작업 실적·월급 계산표(지급 기능 없음)</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="business"><span><b>BUSINESS</b><em>기사 11명 이상 · 단지 계약 업체</em>
 <strong class="pp">월 590,000원</strong><small>VAT 별도 · 연 결제 6,490,000원(1개월 무료)</small>
 <ul><li>PRO 기능 전부 · 기사 수 제한 없음</li><li>단지 관리 — 단지·계약서·영업 기록</li><li>관리사무소 화면(세대 이름·전화 안 보임)</li><li>업종 맞춤 세팅</li></ul></span></label>
 <div class="cyc" role="radiogroup" aria-label="결제 주기"><label class="op"><input type="radio" name="cycle" value="month" checked><span><b>월 결제</b>매월 자동 결제</span></label>
-<label class="op"><input type="radio" name="cycle" value="year"><span><b>연 결제</b>1년치 한 번에 · 11개월 요금</span></label></div>
+<label class="op"><input type="radio" name="cycle" value="year"><span><b>연 결제</b>매년 자동 결제 · 11개월 요금</span></label></div>
 <label class="ck2"><input type="checkbox" name="setup" checked><span>도입비 300,000원(1회 · VAT 별도) — 처음 시작하는 회사</span></label></fieldset>
 
 <div class="sum cf" aria-labelledby="sum-h"><h2 id="sum-h">결제 금액</h2>
@@ -53,11 +53,11 @@
 </fieldset>
 
 <fieldset class="cf"><legend><span class="no">3</span>결제</legend>
-<p class="sm">첫 결제는 카드 결제창에서, 다음 달부터의 자동 결제는 카드 등록으로 합니다. 카드 번호는 토스페이먼츠 창에서만 입력하며 우리 회사는 받지 않습니다.</p>
-<button class="bt bl wd" type="button" id="pay">카드로 결제하기</button>
-<button class="bt ln wd" type="button" id="bill">정기결제 카드 등록</button>
+<p class="sm">카드를 한 번 등록하면 첫 이용료(도입비 포함)와 다음 이용료가 등록한 카드로 자동 결제됩니다. 한 번만 내는 결제는 없습니다. 카드 번호는 토스페이먼츠 창에서만 입력하며 우리 회사는 받지 않습니다.</p>
+<button class="bt bl wd" type="button" id="bill">정기결제 카드 등록하기</button>
 <p class="ms" id="ms" role="status"></p></fieldset>
 </form>
+<section class="w"><p class="pay-note" role="note" id="no-payout">「월급 계산」은 회사가 자기 기사의 작업 실적을 보고 금액을 계산해 보는 표입니다. <b>ONLOOP는 급여를 대신 지급하거나 돈을 받아 정산·송금하지 않으며, 기사나 인력을 소개·중개하지 않습니다.</b> 「기사 배정」은 그 회사 소속 기사에게 일정을 나누는 기능입니다.</p></section>
 <script type="application/json" id="plans">{"plans": [{"id": "basic", "name": "BASIC", "month": 99000, "year": 1089000}, {"id": "pro", "name": "PRO", "month": 290000, "year": 3190000}, {"id": "business", "name": "BUSINESS", "month": 590000, "year": 6490000}], "setup": 300000}</script>
 </main>
 <footer class="ft"><div class="w">

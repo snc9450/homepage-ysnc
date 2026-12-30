@@ -8,9 +8,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
   var cfg = (window.YSNC && window.YSNC.toss) || {};
-  var key = String(cfg.clientKey || '').trim();
+  var key = String(cfg.billingClientKey || '').trim();   // 정기결제(빌링) 상점 키만 씀 — 단건 결제창은 토스 심사 요청으로 뺌(12/30)
   var testKey = /^test_g?ck_/.test(key);
-  var billKey = String(cfg.billingClientKey || '').trim() || key;   // 정기결제는 상점아이디(bill_…)가 따로라 키도 따로
 
   function say(el, t) { if (el) el.textContent = t; }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -77,7 +76,7 @@
     return k;
   }
   function toss() {
-    if (!key) return '결제 키가 아직 없습니다. 테스트 키가 들어가면 토스 테스트 결제창이 열립니다(실제 결제 없음).';
+    if (!key) return '결제 키가 아직 없습니다. 테스트 키가 들어가면 토스 카드 등록창이 열립니다(실제 결제 없음).';
     if (!testKey) return '이 화면은 테스트 키만 씁니다. 실제 결제는 정식 출시 때 열립니다.';
     if (typeof window.TossPayments !== 'function') return '결제창을 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
     return null;
@@ -92,24 +91,12 @@
     }
     if (!key || !testKey) say($('#mode'), '정식 출시 전 화면입니다. 결제 키가 들어가기 전이라 결제창이 열리지 않으며, 열리더라도 테스트 모드라 실제 돈은 나가지 않습니다.');
     var back = location.origin + '/onloop/order/';
-    $('#pay').addEventListener('click', function () {
-      var ms = $('#ms'), bad = check(form); if (bad) return say(ms, bad);
-      var why = toss(); if (why) return say(ms, why);
-      var c = calc(), v = function (n) { return $('[name=' + n + ']', form).value.trim(); };
-      var orderId = 'ONLOOP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-      store('onloop_order', JSON.stringify({ orderId: orderId, name: orderName(c), tot: c.tot, plan: c.p.id, cycle: c.cyc === 'year' ? 'year' : 'month', setup: c.setup > 0 }));
-      window.TossPayments(key).payment({ customerKey: customerKey() }).requestPayment({
-        method: 'CARD', amount: { currency: 'KRW', value: c.tot }, orderId: orderId, orderName: orderName(c),
-        successUrl: back + 'done/', failUrl: back + 'fail/',
-        customerName: v('name'), customerEmail: v('email'), customerMobilePhone: v('phone').replace(/\D/g, '')
-      }).catch(function (e) { say(ms, '결제창이 닫혔습니다' + (e && e.message ? ' (' + e.message + ')' : '') + '. 돈은 나가지 않았습니다.'); });
-    });
     $('#bill').addEventListener('click', function () {
       var ms = $('#ms'), bad = check(form); if (bad) return say(ms, bad);
       var why = toss(); if (why) return say(ms, why);
-      if (!/^test_g?ck_/.test(billKey)) return say(ms, '이 화면은 테스트 키만 씁니다. 실제 카드 등록은 정식 출시 때 열립니다.');
-      var v = function (n) { return $('[name=' + n + ']', form).value.trim(); };
-      window.TossPayments(billKey).payment({ customerKey: customerKey() }).requestBillingAuth({
+      var c = calc(), v = function (n) { return $('[name=' + n + ']', form).value.trim(); };
+      store('onloop_order', JSON.stringify({ name: orderName(c), tot: c.tot, next: c.next, cycle: c.cyc }));
+      window.TossPayments(key).payment({ customerKey: customerKey() }).requestBillingAuth({
         method: 'CARD', successUrl: back + 'done/?billing=1', failUrl: back + 'fail/', customerName: v('name'), customerEmail: v('email')
       }).catch(function (e) { say(ms, '카드 등록 창이 닫혔습니다' + (e && e.message ? ' (' + e.message + ')' : '') + '. 등록되지 않았습니다.'); });
     });
@@ -123,25 +110,10 @@
     if (q.get('billing')) {
       say($('#dh'), '카드 등록 창에서 돌아왔습니다');
       say($('#dp'), '정기결제 카드 등록 확인 화면입니다. 서버 연결 전이라 카드가 저장되거나 청구되지 않습니다.');
-      rows.push(['구분', '정기결제 카드 등록'], ['결과', q.get('authKey') ? '토스 창 인증 끝' : '-']);
+      rows.push(['구분', '정기결제 카드 등록'], ['상품', saved.name || '-'], ['첫 자동 결제', saved.tot ? won(saved.tot) : '-'],
+        ['다음부터', saved.next ? (saved.cycle === 'year' ? '매년 ' : '매월 ') + won(saved.next) : '-'], ['결과', q.get('authKey') ? '토스 창 인증 끝' : '-']);
     } else if (q.get('code')) {
       rows.push(['사유', q.get('message') || q.get('code')]);
-    } else {
-      rows.push(['주문 번호', q.get('orderId') || saved.orderId || '-'], ['상품', saved.name || '-'],
-        ['결제 금액', q.get('amount') ? won(Number(q.get('amount'))) : (saved.tot ? won(saved.tot) : '-')]);
-    }
-    var pk = q.get('paymentKey');
-    if (pk && saved.orderId && saved.orderId === q.get('orderId')) {   // 서버가 금액을 다시 셈해 승인(/api/toss-confirm)
-      say($('#dp'), '결제를 확인하고 있습니다. 잠시만 기다려 주세요.');
-      fetch('/api/toss-confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ paymentKey: pk, orderId: saved.orderId, amount: Number(q.get('amount')), plan: saved.plan, cycle: saved.cycle, setup: saved.setup === true }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.ok) { say($('#dh'), '테스트 결제 승인까지 끝났습니다'); say($('#dp'), '테스트 모드라 실제 돈은 나가지 않았습니다.'); }
-          else if (j.error === 'not_configured' || j.error === 'test_only') say($('#dp'), '테스트 결제창 확인 화면입니다. 결제 승인(서버) 연결 전이라 실제로 청구되지 않습니다.');
-          else { say($('#dh'), '결제가 승인되지 않았습니다'); say($('#dp'), (j.message || '금액이나 주문 번호를 확인하지 못했습니다.') + ' 돈은 나가지 않았습니다.'); }
-        })
-        .catch(function () { say($('#dh'), '결제 확인이 끝나지 않았습니다'); say($('#dp'), '연결이 끊겼습니다. 다시 결제하지 마시고 ysnc@snc9450.com 으로 알려 주세요.'); });
     }
     rows.forEach(function (r) { var t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = r[0]; d.textContent = r[1]; dd.appendChild(t); dd.appendChild(d); });
   }
