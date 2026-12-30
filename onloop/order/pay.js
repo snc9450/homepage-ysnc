@@ -83,6 +83,7 @@
     return null;
   }
   if (form && data) {
+    var pre = (location.search.match(/[?&]plan=(basic|pro|business)\b/) || [])[1], pr = pre && $('input[name=plan][value=' + pre + ']', form); if (pr) pr.checked = true;   // pre-plan: 요금표에서 고른 요금제
     form.addEventListener('change', show); show();
     if (/[?&]sample=1/.test(location.search)) {
       var ex = { company: '예시설비', name: '홍길동', phone: '010-0000-0000', email: 'hong@example.com', addr: '서울특별시 예시구 예시로 1' };

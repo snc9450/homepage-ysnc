@@ -63,3 +63,6 @@ a{color:var(--deep);text-underline-offset:.2em}.w{max-width:1200px;margin:0 auto
 .ft .biz dt{color:#A3AEC2}.ft .biz dd{margin:0;overflow-wrap:anywhere}
 .ft .biz a{padding:0;display:inline-flex;align-items:center;min-height:44px}
 .ftl{max-width:620px}
+
+/* X62 메뉴 여섯 칸 한 줄 */
+.hd nav a{white-space:nowrap}@media(max-width:480px){.hd nav{gap:0 4px}.hd nav a{font-size:15px;min-width:28px}}@media(max-width:360px){.hd nav a{font-size:14px;letter-spacing:-.02em}}
