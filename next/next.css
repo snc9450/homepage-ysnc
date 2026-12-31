@@ -48,6 +48,8 @@ a{color:var(--deep);text-underline-offset:.2em}.w{max-width:1200px;margin:0 auto
 /* X22 (12/28) 첫 화면 ONLOOP 하나로 — 출시 한 줄·이용료 계산기·문의 셋 */
 .kc{color:var(--sky);font-weight:700;font-size:16px;margin-bottom:14px}.ht .kc{margin-top:0}.ht .rl{margin-top:16px;color:#fff;font-size:16px}.rl b{font-weight:800}
 .rail li{font-size:14px;line-height:1.35}
+/* 12/31 디자인 다듬기: 휴대폰에서 5칸이 좁아 「방문 일정·기사 배정」이 4줄로 쪼개지던 것 → 3칸+2칸 두 줄, 글자 안 끊기게 */
+@media(max-width:480px){.rail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.rail li{word-break:keep-all}}
 .dz{display:block;color:var(--ink);font-weight:700}
 .fee{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;margin-top:32px}.fi,.fr{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px)}
 .cn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}.cn div{display:flex;align-items:center;gap:10px}.cn button{width:48px;height:48px;border:1px solid #66738F;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:22px;cursor:pointer}.cn output{min-width:1.6em;text-align:center;font-weight:800;font-size:20px}
