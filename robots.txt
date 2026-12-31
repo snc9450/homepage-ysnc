@@ -50,4 +50,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://yoon-snc.pages.dev/sitemap.xml
+Sitemap: https://ysnc.snc9450.com/sitemap.xml
