@@ -30,7 +30,7 @@
 <form class="w pay" id="order" novalidate>
 <fieldset class="cf"><legend><span class="no">1</span>요금제 고르기</legend><label class="op plan"><input type="radio" name="plan" value="basic" checked><span><b>BASIC</b><em>기사 3명까지</em>
 <strong class="pp">월 99,000원</strong><small>VAT 별도 · 연 결제 1,089,000원(1개월 무료)</small>
-<ul><li>상담 접수함 — 홈페이지 문의가 바로 쌓임</li><li>견적서 합계 자동 계산·인쇄·PDF</li><li>기사 현장 앱·필수 사진 체크</li><li>고객 카드·이력, 엑셀 고객 가져오기</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="pro"><span><b>PRO</b><em>기사 10명까지 · 사무실 있는 업체</em>
+<ul><li>상담 접수함 — 홈페이지 문의가 바로 쌓임</li><li>견적서 합계 자동 계산·인쇄·PDF</li><li>기사 현장 앱·필수 사진 체크</li><li>거래 고객 명부(연락처·작업 기록), 우리 회사 엑셀 명부 올리기</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="pro"><span><b>PRO</b><em>기사 10명까지 · 사무실 있는 업체</em>
 <strong class="pp">월 290,000원</strong><small>VAT 별도 · 연 결제 3,190,000원(1개월 무료)</small>
 <ul><li>BASIC 기능 전부</li><li>기사 배정·주간 일정</li><li>대표·사무실·기사 역할별 현황 화면</li><li>기사별 작업 실적·월급 계산표(지급 기능 없음)</li></ul></span></label><label class="op plan"><input type="radio" name="plan" value="business"><span><b>BUSINESS</b><em>기사 11명 이상 · 단지 계약 업체</em>
 <strong class="pp">월 590,000원</strong><small>VAT 별도 · 연 결제 6,490,000원(1개월 무료)</small>
@@ -57,7 +57,8 @@
 <button class="bt bl wd" type="button" id="bill">정기결제 카드 등록하기</button>
 <p class="ms" id="ms" role="status"></p></fieldset>
 </form>
-<section class="w"><p class="pay-note" role="note" id="no-payout">「월급 계산」은 회사가 자기 기사의 작업 실적을 보고 금액을 계산해 보는 표입니다. <b>ONLOOP는 급여를 대신 지급하거나 돈을 받아 정산·송금하지 않으며, 기사나 인력을 소개·중개하지 않습니다.</b> 「기사 배정」은 그 회사 소속 기사에게 일정을 나누는 기능입니다.</p></section>
+<section class="w"><p class="pay-note" role="note" id="no-payout">「월급 계산」은 회사가 자기 기사의 작업 실적을 보고 금액을 계산해 보는 표입니다. <b>ONLOOP는 급여를 대신 지급하거나 돈을 받아 정산·송금하지 않으며, 기사나 인력을 소개·중개하지 않습니다.</b> 「기사 배정」은 그 회사 소속 기사에게 일정을 나누는 기능입니다.</p>
+<p class="pay-note" role="note" id="no-card-history">「고객 명부」는 이용 회사가 <b>자기 고객에게서 직접 받은</b> 이름·연락처·작업 기록을 적어 두는 화면입니다. <b>신용카드 번호나 카드 사용 내역은 다루지 않으며, 다른 곳에서 고객 정보를 가져오지 않습니다.</b> 엑셀 올리기는 이용 회사가 가지고 있던 자기 고객 명부를 직접 올리는 기능입니다. 자세한 내용은 <a href="/privacy/#p5">개인정보처리방침 5항</a>에 있습니다.</p></section>
 <script type="application/json" id="plans">{"plans": [{"id": "basic", "name": "BASIC", "month": 99000, "year": 1089000}, {"id": "pro", "name": "PRO", "month": 290000, "year": 3190000}, {"id": "business", "name": "BUSINESS", "month": 590000, "year": 6490000}], "setup": 300000}</script>
 </main>
 <footer class="ft"><div class="w">
